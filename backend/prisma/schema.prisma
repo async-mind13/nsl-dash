@@ -1,0 +1,49 @@
+generator client { provider = "prisma-client-js" }
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role { SUPER_ADMIN ADMIN HR_MANAGER VERIFICATION_OFFICER FIELD_MANAGER FIELD_EMPLOYEE }
+enum ClientStatus { PENDING_VERIFICATION VERIFIED REJECTED }
+model User {
+  id           String  @id @default(cuid())
+  email        String  @unique
+  passwordHash String
+  role         Role
+  active       Boolean @default(true)
+}
+model Client {
+  id          String       @id @default(cuid())
+  code        Int          @unique @default(autoincrement())
+  name        String
+  mobile      String       @unique
+  city        String
+  loanType    String
+  amount      Int
+  panEnc      String
+  aadhaarEnc  String
+  status      ClientStatus @default(PENDING_VERIFICATION)
+  createdById String
+  createdAt   DateTime     @default(now())
+  documents   Document[]
+}
+model Document {
+  id       String  @id @default(cuid())
+  client   Client  @relation(fields: [clientId], references: [id])
+  clientId String
+  type     String
+  key      String  @unique
+  uploaded Boolean @default(false)
+}
+model AuditLog {
+  id       String   @id @default(cuid())
+  userId   String
+  action   String
+  entityId String
+  at       DateTime @default(now())
+}
+model Notification {
+  id      String   @id @default(cuid())
+  message String
+  at      DateTime @default(now())
+}

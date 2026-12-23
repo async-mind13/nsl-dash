@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("CLIENT_DATABASE_URL")
+}
+model Client {
+  id           Int      @id @default(autoincrement())
+  name         String
+  mobile       String   @unique
+  city         String
+  loanType     String
+  amount       Int
+  panLast4     String
+  aadhaarLast4 String
+  status       String   @default("PENDING_VERIFICATION")
+  createdBy    String
+  createdAt    DateTime @default(now())
+}
+model AuditLog {
+  id       Int      @id @default(autoincrement())
+  clientId Int
+  action   String
+  userId   String
+  at       DateTime @default(now())
+}

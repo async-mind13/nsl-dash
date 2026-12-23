@@ -1,0 +1,3 @@
+{"name":"loandesk-backend","private":true,"type":"module","workspaces":["shared","services/*"],
+"scripts":{"db:push":"npm run db:push -w auth -w client","dev":"concurrently \"npm start -w gateway\" \"npm start -w auth\" \"npm start -w client\" \"npm start -w notification\""},
+"devDependencies":{"concurrently":"^9.1.0"}}
