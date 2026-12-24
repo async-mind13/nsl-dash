@@ -14,3 +14,18 @@ tbody tr { @apply hover:bg-teal-50/50; }
 tbody td { @apply py-3.5 px-2; }
 input[type=checkbox] { @apply size-4 accent-teal-600; }
 aside.fixed { @apply z-40 shadow-2xl; }
+
+/* Dark theme */
+.dark { color-scheme: dark; }
+.dark body { background: #0b1220; color: #cbd5e1; }
+.dark :is(h1, h2, h3, .text-navy) { color: #f1f5f9; }
+.dark :is(.card, .btn-quiet, .input, header, main .bg-white) { background-color: #121c2f; }
+.dark :is(.card, .btn-quiet, .input) { --tw-ring-color: #2a3a55; }
+.dark :is(header, .input, main [class*="border-slate"]) { border-color: #2a3a55; }
+.dark :is(thead th, .bg-slate-50, .bg-slate-100) { background-color: #182640; }
+.dark :is(tbody tr:hover, header a:hover, header button:hover) { background-color: #17293b; }
+.dark .text-slate-500 { color: #94a3b8; }
+.dark .text-slate-700 { color: #cbd5e1; }
+.dark .text-teal-700 { color: #5eead4; }
+.dark .text-red-700 { color: #fca5a5; }
+.dark .btn { background-color: #0f766e; }
